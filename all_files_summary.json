@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko actor implementing a social follower-growth app with user registration, task completion (rewarding followers), profile retrieval, and a sorted leaderboard query.",
+  "feature_evidence.json": "Maps feature IDs to their implementing frontend files, component dependencies, and test IDs for profile, tasks, leaderboard, visual theme, and logo features.",
+  "frontend-file-summaries.txt": "JSON dictionary providing one-line descriptions of each frontend source file, serving as a quick reference for the project's component and hook structure.",
+  "frontend/index.css": "Base Tailwind CSS file defining OKLCH CSS custom properties for light and dark color themes used by shadcn-ui components.",
+  "frontend/index.html": "Minimal HTML entry point titled 'Free 10K Followers' that mounts the React app via a root div and module script.",
+  "frontend/src/App.tsx": "Root React component setting up TanStack Router with routes for Register, Profile, Tasks, and Leaderboard, plus localStorage-based username persistence and a shared Layout with header/footer.",
+  "frontend/src/components/AppFooter.tsx": "Footer component displaying copyright year and a caffeine.ai attribution link with UTM parameters.",
+  "frontend/src/components/AppHeader.tsx": "Sticky navigation header showing the app logo, nav links for Profile/Tasks/Leaderboard, the current username, and a logout button.",
+  "frontend/src/components/LeaderboardRow.tsx": "Reusable leaderboard row component rendering a rank badge (crown for #1, colored for top 3), avatar, username, and follower count with highlighted styling for the current user.",
+  "frontend/src/components/LeaderboardScreen.tsx": "Displays a paginated top-20 leaderboard of users ranked by followers, with a refresh button and a highlighted row showing the current user's rank.",
+  "frontend/src/components/ProfileScreen.tsx": "Shows a user's profile card with follower count, task completion stats, a progress bar toward the 10K follower goal, and a celebration banner when the goal is reached.",
+  "frontend/src/components/RegisterScreen.tsx": "Renders the registration/login screen where users enter a username to create an account or continue with an existing one, with input validation and error handling.",
+  "frontend/src/components/TaskCard.tsx": "A reusable card component that displays a single task with its icon, description, follower reward, and a claim/claimed button state.",
+  "frontend/src/components/TasksScreen.tsx": "Lists all available tasks (share photo, comment, join challenge) and allows users to claim follower rewards by completing them, tracking loading and claimed states locally.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches an ICP backend actor using the current Internet Identity, invalidating dependent queries whenever the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an Internet Identity authentication context and provider, exposing login/logout functions, identity state, and login status via a React context hook.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for fetching user profiles, the leaderboard, registering users, and completing tasks via the backend actor.",
+  "frontend/src/index.css": "Global CSS file that sets up Tailwind, imports Google Fonts (Space Grotesk, Syne), defines a dark OKLCH-based design token system, and adds custom utility classes for glows, gradients, and animations.",
+  "frontend/src/main.tsx": "React app entry point that mounts the app with QueryClientProvider and InternetIdentityProvider wrappers.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom OKLCH color tokens (teal, coral, sidebar, chart), custom fonts, border radii, box shadows, and enabling typography, container-queries, and animate plugins.",
+  "project_state.json": "Project state manifest tracking the app summary, existing implemented features, and pending architectural requests for a 'Free 10K Followers' social-media growth app."
+}

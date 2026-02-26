@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark theme as default */
+    --background: 0.12 0.01 265;
+    --foreground: 0.97 0.01 265;
+    --card: 0.16 0.015 265;
+    --card-foreground: 0.97 0.01 265;
+    --popover: 0.18 0.015 265;
+    --popover-foreground: 0.97 0.01 265;
+    --primary: 0.82 0.18 185;
+    --primary-foreground: 0.1 0.01 265;
+    --secondary: 0.22 0.02 265;
+    --secondary-foreground: 0.97 0.01 265;
+    --muted: 0.2 0.015 265;
+    --muted-foreground: 0.6 0.02 265;
+    --accent: 0.72 0.22 350;
+    --accent-foreground: 0.97 0.01 265;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.97 0.01 265;
+    --border: 0.28 0.02 265;
+    --input: 0.22 0.02 265;
+    --ring: 0.82 0.18 185;
+    --chart-1: 0.82 0.18 185;
+    --chart-2: 0.72 0.22 350;
+    --chart-3: 0.75 0.2 60;
+    --chart-4: 0.65 0.2 290;
+    --chart-5: 0.7 0.18 140;
+    --sidebar: 0.14 0.015 265;
+    --sidebar-foreground: 0.97 0.01 265;
+    --sidebar-primary: 0.82 0.18 185;
+    --sidebar-primary-foreground: 0.1 0.01 265;
+    --sidebar-accent: 0.2 0.02 265;
+    --sidebar-accent-foreground: 0.97 0.01 265;
+    --sidebar-border: 0.28 0.02 265;
+    --sidebar-ring: 0.82 0.18 185;
+
+    /* Custom tokens */
+    --teal: 0.82 0.18 185;
+    --coral: 0.72 0.22 350;
+    --teal-glow: oklch(0.82 0.18 185 / 0.35);
+    --coral-glow: oklch(0.72 0.22 350 / 0.35);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Syne', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glow-teal {
+    box-shadow: 0 0 20px var(--teal-glow), 0 0 40px var(--teal-glow);
+  }
+  .glow-coral {
+    box-shadow: 0 0 20px var(--coral-glow), 0 0 40px var(--coral-glow);
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, oklch(0.82 0.18 185), oklch(0.72 0.22 350));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-gradient-brand {
+    background: linear-gradient(135deg, oklch(0.82 0.18 185), oklch(0.72 0.22 350));
+  }
+  .border-gradient {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+  }
+  .card-glow {
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+  }
+  .card-glow:hover {
+    box-shadow: 0 0 30px var(--teal-glow);
+    transform: translateY(-2px);
+  }
+  .btn-glow {
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+  }
+  .btn-glow:hover:not(:disabled) {
+    box-shadow: 0 0 20px var(--teal-glow);
+    transform: translateY(-1px);
+  }
+  .btn-glow:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .progress-bar-fill {
+    background: linear-gradient(90deg, oklch(0.82 0.18 185), oklch(0.72 0.22 350));
+    box-shadow: 0 0 12px var(--teal-glow);
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .rank-gold { color: oklch(0.85 0.18 85); }
+  .rank-silver { color: oklch(0.78 0.02 265); }
+  .rank-bronze { color: oklch(0.72 0.12 55); }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 15px var(--teal-glow); }
+    50% { box-shadow: 0 0 35px var(--teal-glow), 0 0 60px var(--teal-glow); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes celebrate {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05) rotate(-2deg); }
+    50% { transform: scale(1.08) rotate(2deg); }
+    75% { transform: scale(1.05) rotate(-1deg); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  .animate-celebrate {
+    animation: celebrate 0.6s ease-in-out;
+  }
+  .animate-shimmer {
+    background: linear-gradient(90deg, oklch(0.82 0.18 185), oklch(0.72 0.22 350), oklch(0.82 0.18 185));
+    background-size: 200% auto;
+    animation: shimmer 2s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

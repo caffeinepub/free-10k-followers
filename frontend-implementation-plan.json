@@ -1,0 +1,115 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "10K Followers Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build user profile screen displaying username, follower count, progress bar to 10K goal, and percentage complete",
+      "acceptanceCriteria": [
+        "Profile screen shows username and follower count",
+        "Progress bar fills proportionally between 0 and 10,000 followers",
+        "Percentage label updates as followers are gained",
+        "Reaching 10,000 shows a celebration/completion state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProfileScreen.tsx",
+          "operation": "create",
+          "description": "Create ProfileScreen component that fetches and displays user profile data from backend.getProfile(). Include username heading, follower count display, progress bar component (0-10000 range), percentage label calculation, and celebration state when followers >= 10000. Use backend.d.ts types."
+        },
+        {
+          "path": "frontend/src/components/ui/ProgressBar.tsx",
+          "operation": "create",
+          "description": "Create reusable ProgressBar component accepting current value, max value, and optional celebration props. Render a filled bar proportional to progress with gradient styling and percentage label."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build Tasks screen listing follower-earning actions with reward amounts, descriptions, and claim buttons",
+      "acceptanceCriteria": [
+        "All available tasks are listed with their follower reward",
+        "Clicking claim calls the backend complete-task function",
+        "Follower count updates immediately after claiming",
+        "Completed tasks are visually distinct and cannot be claimed again"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TasksScreen.tsx",
+          "operation": "create",
+          "description": "Create TasksScreen component displaying a list of available tasks (e.g., 'Share the app' +500 followers, 'Invite a friend' +1000 followers, 'Complete your profile' +200 followers, 'Daily check-in' +100 followers). Each task card shows reward amount, description, and claim button. On claim, call backend.completeTask() with username and task index. Fetch updated profile to refresh follower count. Mark completed tasks (using tasksCompleted from UserProfile) as disabled/checked visually."
+        },
+        {
+          "path": "frontend/src/components/ui/TaskCard.tsx",
+          "operation": "create",
+          "description": "Create reusable TaskCard component accepting task title, reward amount, description, completed status, and onClaim callback. Render a card layout with claim button that is disabled when task is completed."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build Leaderboard screen displaying top users ranked by follower count with highlighted current user row",
+      "acceptanceCriteria": [
+        "Leaderboard lists at least the top 20 users",
+        "Each entry shows rank, username, and follower count",
+        "Current user's row is visually highlighted",
+        "Leaderboard refreshes on page load"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LeaderboardScreen.tsx",
+          "operation": "create",
+          "description": "Create LeaderboardScreen component that calls backend.getLeaderboard() on mount to fetch ranked users. Display top 20 entries with rank number, username, and follower count. Highlight the current user's row (pass current username as prop or from context). Use backend.d.ts UserProfile type."
+        },
+        {
+          "path": "frontend/src/components/ui/LeaderboardRow.tsx",
+          "operation": "create",
+          "description": "Create reusable LeaderboardRow component accepting rank, username, follower count, and isCurrentUser flag. Apply highlight styling when isCurrentUser is true."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply vibrant energetic theme with teal/coral gradients, dark backgrounds, large typography, glowing accents, and smooth animations",
+      "acceptanceCriteria": [
+        "All screens share a consistent color palette and typography",
+        "Gradient accents are applied to key UI elements (progress bar, buttons, headings)",
+        "Dark background is used throughout",
+        "Hover and interaction states have subtle glow or scale animations"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to use dark background (#0a0a0f or similar), define CSS custom properties for electric teal (#00e5cc) and coral-pink (#ff6b9d) gradient colors, apply large typography scale, and add utility classes for glow effects and micro-animations (hover scale, glow shadows)."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom gradient colors (electric teal, coral-pink), dark background shades, and animation utilities for smooth hover/scale transitions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create app logo image and integrate into app header",
+      "acceptanceCriteria": [
+        "Logo is displayed in the app header/nav bar",
+        "Image is served from frontend/public/assets/generated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "create",
+          "description": "Create AppHeader component displaying the app logo image from frontend/public/assets/generated/app-logo.dim_256x256.png. Include navigation links to Profile, Tasks, and Leaderboard screens. Apply gradient styling and dark background consistent with theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AppHeader into the main App component layout. Set up routing (using React Router or similar) for ProfileScreen, TasksScreen, and LeaderboardScreen. Wrap all screens with AppHeader so the logo and navigation are visible on every page. Ensure dark background and theme consistency across all routes."
+        }
+      ]
+    }
+  ]
+}

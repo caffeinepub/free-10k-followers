@@ -1,0 +1,132 @@
+{
+  "kind": "build_request",
+  "title": "Free 10K Followers App",
+  "projectName": "10K Followers",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend actor that stores user profiles with a unique username, current follower count, and a list of completed tasks. Expose functions to: register a user, get a user's profile, complete a task (earning followers), and retrieve the leaderboard sorted by follower count.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Free 10 k followers aap"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new user can be registered with a unique username",
+        "Completing a task increments the user's follower count by a defined amount",
+        "Each task can only be completed once per user",
+        "get profile returns current follower count and completed tasks",
+        "Leaderboard returns users sorted by follower count descending"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a user profile screen that displays the user's username, current follower count, a visual progress bar showing progress toward the 10,000 follower goal, and a percentage complete label.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Free 10 k followers aap"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile screen shows username and follower count",
+        "Progress bar fills proportionally between 0 and 10,000 followers",
+        "Percentage label updates as followers are gained",
+        "Reaching 10,000 shows a celebration/completion state"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a Tasks screen listing available follower-earning actions (e.g., 'Share the app', 'Invite a friend', 'Complete your profile', 'Daily check-in'). Each task card must show the follower reward amount, a description, and a claim button. Completed tasks must appear as disabled/checked.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Free 10 k followers aap"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All available tasks are listed with their follower reward",
+        "Clicking claim calls the backend complete-task function",
+        "Follower count updates immediately after claiming",
+        "Completed tasks are visually distinct and cannot be claimed again"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a Leaderboard screen that displays the top users ranked by follower count, showing rank number, username, and follower count for each entry. The current user's row should be highlighted.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Free 10 k followers aap"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Leaderboard lists at least the top 20 users",
+        "Each entry shows rank, username, and follower count",
+        "Current user's row is visually highlighted",
+        "Leaderboard refreshes on page load"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a vibrant, energetic visual theme with bold gradients (e.g., electric teal and hot pink/coral), dark backgrounds, large typography, glowing accent elements, card-based layouts, and smooth micro-animations. The style should feel like a modern social media growth platform — exciting and motivating.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens share a consistent color palette and typography",
+        "Gradient accents are applied to key UI elements (progress bar, buttons, headings)",
+        "Dark background is used throughout",
+        "Hover and interaction states have subtle glow or scale animations"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create an app logo image: a stylized rocket launching upward surrounded by follower/person icons and a bold '10K' label, rendered in electric teal and coral-pink on a dark background.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo is displayed in the app header/nav bar",
+        "Image is served from frontend/public/assets/generated"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in a single Motoko actor in backend/main.mo",
+    "Do not use external APIs or third-party social media integrations",
+    "Follower growth must be simulated/gamified within the app — no real social media accounts involved"
+  ],
+  "nonGoals": [
+    "Real social media account integration (Instagram, TikTok, Twitter, etc.)",
+    "Actual follower delivery to any social platform",
+    "Payments or in-app purchases",
+    "Internet Identity / user authentication for this initial build"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Stylized rocket launching upward surrounded by small person/follower silhouette icons with bold '10K' text, electric teal and coral-pink gradient on a deep dark background (app-logo.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

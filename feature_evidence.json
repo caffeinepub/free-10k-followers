@@ -1,0 +1,97 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-user-profile-screen-that-displays-the-user-s-username-current-follower-count-a-visual-progress-bar-showing-progress-toward-the-10-000-follower-goal-and-a-percentage-complete-label",
+      "featureTitle": "Build a user profile screen that displays the user's username, current follower count, a visual progress bar showing progress toward the 10,000 follower goal, and a percentage complete label.",
+      "files": [
+        "frontend/src/components/ProfileScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-tasks-screen-listing-available-follower-earning-actions-e-g-share-the-app-invite-a-friend-complete-your-profile-daily-check-in-each-task-card-must-show-the-follower-reward-amount-a-description-and-a-claim-button-completed-tasks-must-appear-as-disabled-checked",
+      "featureTitle": "Build a Tasks screen listing available follower-earning actions (e.g., 'Share the app', 'Invite a friend', 'Complete your profile', 'Daily check-in'). Each task card must show the follower reward amount, a description, and a claim button. Completed tasks must appear as disabled/checked.",
+      "files": [
+        "frontend/src/components/TasksScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-leaderboard-screen-that-displays-the-top-users-ranked-by-follower-count-showing-rank-number-username-and-follower-count-for-each-entry-the-current-user-s-row-should-be-highlighted",
+      "featureTitle": "Build a Leaderboard screen that displays the top users ranked by follower count, showing rank number, username, and follower count for each entry. The current user's row should be highlighted.",
+      "files": [
+        "frontend/src/components/LeaderboardScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-vibrant-energetic-visual-theme-with-bold-gradients-e-g-electric-teal-and-hot-pink-coral-dark-backgrounds-large-typography-glowing-accent-elements-card-based-layouts-and-smooth-micro-animations-the-style-should-feel-like-a-modern-social-media-growth-platform-exciting-and-motivating",
+      "featureTitle": "Apply a vibrant, energetic visual theme with bold gradients (e.g., electric teal and hot pink/coral), dark backgrounds, large typography, glowing accent elements, card-based layouts, and smooth micro-animations. The style should feel like a modern social media growth platform — exciting and motivating.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-app-logo-image-a-stylized-rocket-launching-upward-surrounded-by-follower-person-icons-and-a-bold-10k-label-rendered-in-electric-teal-and-coral-pink-on-a-dark-background",
+      "featureTitle": "Create an app logo image: a stylized rocket launching upward surrounded by follower/person icons and a bold '10K' label, rendered in electric teal and coral-pink on a dark background.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppHeader.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
