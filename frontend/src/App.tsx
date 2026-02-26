@@ -13,6 +13,7 @@ import ProfileScreen from './components/ProfileScreen';
 import TasksScreen from './components/TasksScreen';
 import LeaderboardScreen from './components/LeaderboardScreen';
 import RegisterScreen from './components/RegisterScreen';
+import FastTrackScreen from './components/FastTrackScreen';
 import AppFooter from './components/AppFooter';
 
 // Username persistence via localStorage
@@ -116,11 +117,22 @@ const leaderboardRoute = createRoute({
   },
 });
 
+const fastTrackRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/fast-track',
+  component: function FastTrackPage() {
+    const username = getStoredUsername();
+    if (!username) return null;
+    return <FastTrackScreen username={username} />;
+  },
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   profileRoute,
   tasksRoute,
   leaderboardRoute,
+  fastTrackRoute,
 ]);
 
 const router = createRouter({ routeTree });

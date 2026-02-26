@@ -1,16 +1,18 @@
 {
   "frontend/src/index.css": "Global styles with dark OKLCH color system, electric teal/coral-pink design tokens, Space Grotesk + Syne fonts, gradient utilities, glow effects, and micro-animations for the vibrant social growth theme.",
   "frontend/tailwind.config.js": "Extended Tailwind config with custom teal/coral color tokens, Syne/Space Grotesk font families, additional border radii, glow box shadows, and fade/scale-in animations.",
-  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations: getProfile, getLeaderboard, register, and completeTask with proper cache invalidation.",
-  "frontend/src/App.tsx": "Main app with TanStack Router setup, localStorage-based username persistence, Layout component with AppHeader/AppFooter, and routes for Register/Profile/Tasks/Leaderboard. Removed invalid `context` prop from `<Outlet>`.",
-  "frontend/src/components/RegisterScreen.tsx": "Landing/registration screen with logo, feature highlights, username input form, and handling for both new registration and returning users.",
-  "frontend/src/components/AppHeader.tsx": "Sticky navigation header with logo, nav links (Profile/Tasks/Leaderboard), current username display, and logout button.",
-  "frontend/src/components/ProfileScreen.tsx": "Profile page showing username, follower count, animated progress bar toward 10K goal, stats grid, and celebration banner when goal is reached.",
-  "frontend/src/components/TasksScreen.tsx": "Tasks page listing all backend tasks with claim buttons; updated import path for TaskCard from `./ui/TaskCard` to `./TaskCard`.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including getProfile, getLeaderboard, register, completeTask, getFastTrackTasks, getFastTrackGoal, and completeFastTrackTask with proper cache invalidation.",
+  "frontend/src/App.tsx": "Main app with TanStack Router setup, localStorage-based username persistence, Layout component with AppHeader/AppFooter, and routes for Register/Profile/Tasks/Leaderboard/FastTrack.",
+  "frontend/src/components/RegisterScreen.tsx": "Registration/landing screen with 15K goal, Instagram-focused copy, and a prominent \"New: 5K Fast Track — Get 5K Instagram Followers Fast!\" promo badge above the feature highlights grid.",
+  "frontend/src/components/AppHeader.tsx": "Sticky navigation header with 15K branding, a \"5K Fast Track\" badge in the subtitle, and a new Fast Track nav link with coral accent styling and a pulsing dot indicator.",
+  "frontend/src/components/ProfileScreen.tsx": "Profile page updated with 15,000 follower goal, Instagram-specific labels (\"Instagram followers\", \"Progress to 15K\"), celebration banner for 15K, and SiInstagram icons throughout.",
+  "frontend/src/components/TasksScreen.tsx": "Tasks page updated with Instagram-specific task names and descriptions (share photo on Instagram, comment on Instagram post, join Instagram challenge), Instagram branding in the header, and 15K goal reference in the info note.",
   "frontend/src/components/ui/TaskCard.tsx": "Reusable task card component with icon, title, description, reward display, and claim/claimed button states.",
   "frontend/src/components/LeaderboardScreen.tsx": "Leaderboard page showing top 20 users with current user highlighted; updated import path for LeaderboardRow from `./ui/LeaderboardRow` to `./LeaderboardRow`.",
   "frontend/src/components/ui/LeaderboardRow.tsx": "Reusable leaderboard row with rank badge (crown for #1, colored for top 3), avatar, username, follower count, and highlighted styling for current user.",
   "frontend/src/components/AppFooter.tsx": "Footer with copyright year, heart icon, and caffeine.ai attribution link with UTM tracking.",
   "frontend/src/components/TaskCard.tsx": "Reusable task card component (moved from components/ui/) with icon, title, description, follower reward, and claim/claimed button states.",
-  "frontend/src/components/LeaderboardRow.tsx": "Reusable leaderboard row component (moved from components/ui/) with rank badge, avatar, username, follower count, and highlighted styling for the current user."
+  "frontend/src/components/LeaderboardRow.tsx": "Reusable leaderboard row component (moved from components/ui/) with rank badge, avatar, username, follower count, and highlighted styling for the current user.",
+  "frontend/index.html": "HTML entry point with updated page title \"Free 15K Instagram Followers\".",
+  "frontend/src/components/FastTrackScreen.tsx": "New 5K Fast Track screen that fetches fast-track tasks from the backend, displays a progress bar toward the 5,000 follower goal, and lets users claim accelerated tasks with Instagram-specific copy and the existing teal/coral theme."
 }

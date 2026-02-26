@@ -1,14 +1,12 @@
 # Specification
 
 ## Summary
-**Goal:** Build a gamified "10K Followers" app where users register, complete tasks to earn simulated followers, track progress toward 10,000 followers, and compete on a leaderboard.
+**Goal:** Add a "5K Fast Track" quick-growth mode alongside the existing 15K follower flow, giving users an accelerated path to 5,000 Instagram followers with higher-reward tasks.
 
 **Planned changes:**
-- Backend actor (Motoko) with functions to register users, get profiles, complete tasks (each earnable once per user), and return a leaderboard sorted by follower count descending
-- Profile screen showing username, follower count, progress bar toward 10,000 followers, percentage label, and a celebration state at goal completion
-- Tasks screen listing follower-earning actions (e.g., "Share the app", "Invite a friend", "Complete your profile", "Daily check-in") with reward amounts, claim buttons, and completed task states
-- Leaderboard screen showing top 20 users by follower count with rank, username, follower count, and current user row highlighted
-- Vibrant dark theme with electric teal and coral-pink gradients, bold typography, card layouts, glow accents, and subtle hover/interaction animations
-- App logo displayed in the header using the generated image asset
+- Add a `getFastTrackTasks` backend query returning at least 4 accelerated tasks with follower rewards of 200–500 each (totaling ≥5,000 combined), supporting task completion that credits followers without affecting existing standard task logic
+- Create a dedicated "5K Fast Track" screen displaying fast-track task cards (title, description, reward, Claim button), with completed tasks shown as disabled, and a progress bar toward the 5,000 follower milestone with a percentage label; uses the existing electric teal/coral-pink gradient dark theme with Instagram-specific language
+- Add a "5K Fast Track" navigation link in the app header alongside Profile, Tasks, and Leaderboard
+- Add a tagline or badge (e.g., "Now with 5K Fast Track!") in the app header or registration screen to surface the new feature to new users
 
-**User-visible outcome:** Users can register, claim tasks to grow a simulated follower count toward 10K, view their progress visually, and see how they rank against others on a leaderboard.
+**User-visible outcome:** Users can navigate to a new "5K Fast Track" screen, complete high-reward tasks to reach 5,000 Instagram followers faster, and track their progress via a dedicated progress bar, while the app header and registration screen highlight this new fast-growth path.

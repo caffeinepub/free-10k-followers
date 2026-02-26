@@ -1,132 +1,78 @@
 {
   "kind": "build_request",
-  "title": "Free 10K Followers App",
-  "projectName": "10K Followers",
+  "title": "Add '5K Instagram Followers Fast' quick-growth mode",
+  "projectName": "Free 15K Instagram Followers",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-1",
-      "text": "Create a backend actor that stores user profiles with a unique username, current follower count, and a list of completed tasks. Expose functions to: register a user, get a user's profile, complete a task (earning followers), and retrieve the leaderboard sorted by follower count.",
+      "id": "REQ-10",
+      "text": "Add a backend function to support a '5K Fast Track' mode: define a set of accelerated tasks with higher follower rewards (e.g., 200–500 followers each) that are distinct from the standard tasks, and expose them via a dedicated query function (e.g., getFastTrackTasks). The follower-goal milestone for this mode is 5,000 followers.",
       "target": "backend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-1"
         ],
         "quotes": [
-          "Free 10 k followers aap"
+          "5k Instagram follower fast"
         ]
       },
       "acceptanceCriteria": [
-        "A new user can be registered with a unique username",
-        "Completing a task increments the user's follower count by a defined amount",
-        "Each task can only be completed once per user",
-        "get profile returns current follower count and completed tasks",
-        "Leaderboard returns users sorted by follower count descending"
+        "A getFastTrackTasks query function exists and returns at least 4 tasks with follower rewards totaling at least 5,000 combined.",
+        "Fast-track tasks can be completed by a registered user and credit followers to their profile.",
+        "Completing a fast-track task does not break existing standard task completion logic."
       ]
     },
     {
-      "id": "REQ-2",
-      "text": "Build a user profile screen that displays the user's username, current follower count, a visual progress bar showing progress toward the 10,000 follower goal, and a percentage complete label.",
+      "id": "REQ-11",
+      "text": "Create a dedicated '5K Fast Track' screen in the frontend that presents the accelerated task list fetched from the backend. Each task card must show the task title, a description emphasizing speed/growth, the follower reward amount, and a Claim button. Completed fast-track tasks appear as disabled/checked. Include a progress bar showing progress toward the 5,000 follower milestone with a percentage label. Add a navigation link to this screen in the app header alongside Profile, Tasks, and Leaderboard.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-1"
         ],
         "quotes": [
-          "Free 10 k followers aap"
+          "5k Instagram follower fast"
         ]
       },
       "acceptanceCriteria": [
-        "Profile screen shows username and follower count",
-        "Progress bar fills proportionally between 0 and 10,000 followers",
-        "Percentage label updates as followers are gained",
-        "Reaching 10,000 shows a celebration/completion state"
+        "A '5K Fast Track' route/screen is reachable via the app header navigation.",
+        "The screen displays fast-track tasks fetched from the backend with reward amounts visible.",
+        "A progress bar shows current follower count progress toward 5,000 with a percentage label.",
+        "Claiming a task updates the user's follower count and marks the task as completed/disabled.",
+        "The screen uses the existing vibrant theme (electric teal/coral-pink gradients, dark background, glowing accents) consistent with the rest of the app.",
+        "Instagram-specific language is used (e.g., 'Grow your Instagram fast', 'Instagram Followers')."
       ]
     },
     {
-      "id": "REQ-3",
-      "text": "Build a Tasks screen listing available follower-earning actions (e.g., 'Share the app', 'Invite a friend', 'Complete your profile', 'Daily check-in'). Each task card must show the follower reward amount, a description, and a claim button. Completed tasks must appear as disabled/checked.",
+      "id": "REQ-12",
+      "text": "Update the app header branding and home/register screen copy to surface the '5K Fast Track' value proposition — add a tagline or badge such as 'Now with 5K Fast Track!' near the logo or on the registration screen to make new users aware of the fast-growth path.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-1"
         ],
         "quotes": [
-          "Free 10 k followers aap"
+          "5k Instagram follower fast"
         ]
       },
       "acceptanceCriteria": [
-        "All available tasks are listed with their follower reward",
-        "Clicking claim calls the backend complete-task function",
-        "Follower count updates immediately after claiming",
-        "Completed tasks are visually distinct and cannot be claimed again"
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "text": "Build a Leaderboard screen that displays the top users ranked by follower count, showing rank number, username, and follower count for each entry. The current user's row should be highlighted.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "Free 10 k followers aap"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Leaderboard lists at least the top 20 users",
-        "Each entry shows rank, username, and follower count",
-        "Current user's row is visually highlighted",
-        "Leaderboard refreshes on page load"
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "text": "Apply a vibrant, energetic visual theme with bold gradients (e.g., electric teal and hot pink/coral), dark backgrounds, large typography, glowing accent elements, card-based layouts, and smooth micro-animations. The style should feel like a modern social media growth platform — exciting and motivating.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ]
-      },
-      "acceptanceCriteria": [
-        "All screens share a consistent color palette and typography",
-        "Gradient accents are applied to key UI elements (progress bar, buttons, headings)",
-        "Dark background is used throughout",
-        "Hover and interaction states have subtle glow or scale animations"
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "text": "Create an app logo image: a stylized rocket launching upward surrounded by follower/person icons and a bold '10K' label, rendered in electric teal and coral-pink on a dark background.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Logo is displayed in the app header/nav bar",
-        "Image is served from frontend/public/assets/generated"
+        "A visible tagline or badge referencing the 5K Fast Track feature appears in the app header or registration screen.",
+        "The text uses Instagram-specific language and matches the existing visual theme."
       ]
     }
   ],
   "constraints": [
-    "All backend logic must remain in a single Motoko actor in backend/main.mo",
-    "Do not use external APIs or third-party social media integrations",
-    "Follower growth must be simulated/gamified within the app — no real social media accounts involved"
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui.",
+    "The existing 15,000 follower goal for the main profile/progress flow must remain unchanged.",
+    "All Motoko logic must remain in backend/main.mo as a single actor."
   ],
   "nonGoals": [
-    "Real social media account integration (Instagram, TikTok, Twitter, etc.)",
-    "Actual follower delivery to any social platform",
-    "Payments or in-app purchases",
-    "Internet Identity / user authentication for this initial build"
+    "Changing the main 15K follower goal or existing task rewards.",
+    "Real Instagram API integration or actual follower delivery.",
+    "A separate leaderboard specifically for the 5K fast track mode."
   ],
   "imageRequirements": {
-    "required": [
-      "Stylized rocket launching upward surrounded by small person/follower silhouette icons with bold '10K' text, electric teal and coral-pink gradient on a deep dark background (app-logo.dim_256x256.png)"
-    ],
+    "required": [],
     "edits": []
   }
 }

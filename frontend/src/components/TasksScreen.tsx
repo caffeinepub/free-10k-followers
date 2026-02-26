@@ -1,24 +1,25 @@
 import { useState } from 'react';
 import { useGetProfile, useCompleteTask } from '../hooks/useQueries';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Camera, MessageCircle, Swords, CheckCircle2, Users } from 'lucide-react';
+import { Image, MessageCircle, Swords, CheckCircle2, Users, Tv2 } from 'lucide-react';
+import { SiInstagram } from 'react-icons/si';
 import TaskCard from './TaskCard';
 
 // Task definitions matching backend taskList order
 const TASK_DEFINITIONS = [
   {
     index: 0,
-    name: 'Share a photo',
-    description: 'Share a photo with your community to inspire others.',
+    name: 'Share a photo on Instagram',
+    description: 'Post a photo on your Instagram feed to inspire your followers and attract new ones.',
     reward: 10,
-    icon: Camera,
+    icon: Image,
     color: 'text-teal',
     bg: 'bg-teal/10',
   },
   {
     index: 1,
-    name: 'Comment on a post',
-    description: 'Engage with the community by leaving a thoughtful comment.',
+    name: 'Comment on an Instagram post',
+    description: 'Engage with the Instagram community by leaving a thoughtful comment on a post.',
     reward: 5,
     icon: MessageCircle,
     color: 'text-coral',
@@ -26,8 +27,8 @@ const TASK_DEFINITIONS = [
   },
   {
     index: 2,
-    name: 'Join a challenge',
-    description: 'Participate in a trending challenge and get noticed.',
+    name: 'Join an Instagram challenge',
+    description: 'Participate in a trending Instagram challenge, post your Story, and get noticed.',
     reward: 20,
     icon: Swords,
     color: 'text-teal',
@@ -76,9 +77,12 @@ export default function TasksScreen({ username }: TasksScreenProps) {
       <div className="bg-card border border-border rounded-2xl p-5">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-display font-extrabold">Earn Followers</h1>
+            <h1 className="text-2xl font-display font-extrabold flex items-center gap-2">
+              <SiInstagram className="w-6 h-6 text-coral" />
+              Grow on Instagram
+            </h1>
             <p className="text-muted-foreground text-sm mt-0.5">
-              Complete tasks to grow your follower count
+              Complete Instagram tasks to grow your follower count
             </p>
           </div>
           <div className="text-right">
@@ -87,7 +91,7 @@ export default function TasksScreen({ username }: TasksScreenProps) {
             </div>
             <div className="text-xs text-muted-foreground flex items-center gap-1 justify-end">
               <Users className="w-3 h-3" />
-              followers
+              IG followers
             </div>
           </div>
         </div>
@@ -120,7 +124,7 @@ export default function TasksScreen({ username }: TasksScreenProps) {
       <div className="rounded-xl border border-border bg-card p-4 flex items-start gap-3">
         <CheckCircle2 className="w-5 h-5 text-teal shrink-0 mt-0.5" />
         <p className="text-sm text-muted-foreground">
-          Tasks can be completed multiple times to keep earning followers. Keep grinding to reach 10K!
+          Tasks can be completed multiple times to keep earning Instagram followers. Keep grinding to reach 15K!
         </p>
       </div>
     </div>

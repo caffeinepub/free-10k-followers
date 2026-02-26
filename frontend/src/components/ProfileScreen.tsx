@@ -1,10 +1,11 @@
 import { useGetProfile } from '../hooks/useQueries';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Users, Star, Zap, PartyPopper } from 'lucide-react';
+import { SiInstagram } from 'react-icons/si';
 import { useNavigate } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 
-const GOAL = 10000;
+const GOAL = 15000;
 
 interface ProfileScreenProps {
   username: string;
@@ -44,10 +45,10 @@ export default function ProfileScreen({ username }: ProfileScreenProps) {
         <div className="rounded-2xl p-5 text-center bg-gradient-brand animate-celebrate">
           <PartyPopper className="w-10 h-10 mx-auto mb-2 text-background" />
           <h2 className="text-2xl font-display font-extrabold text-background">
-            🎉 You reached 10K Followers!
+            🎉 You reached 15K Instagram Followers!
           </h2>
           <p className="text-background/80 text-sm mt-1">
-            Incredible achievement! You're a social media star!
+            Incredible achievement! You're an Instagram star!
           </p>
         </div>
       )}
@@ -62,7 +63,10 @@ export default function ProfileScreen({ username }: ProfileScreenProps) {
               </div>
               <div>
                 <h1 className="text-xl font-display font-bold">@{username}</h1>
-                <p className="text-xs text-muted-foreground">{tasksCompleted} tasks completed</p>
+                <p className="text-xs text-muted-foreground flex items-center gap-1">
+                  <SiInstagram className="w-3 h-3" />
+                  {tasksCompleted} tasks completed
+                </p>
               </div>
             </div>
           </div>
@@ -72,7 +76,7 @@ export default function ProfileScreen({ username }: ProfileScreenProps) {
             </div>
             <div className="text-xs text-muted-foreground flex items-center gap-1 justify-end">
               <Users className="w-3 h-3" />
-              followers
+              Instagram followers
             </div>
           </div>
         </div>
@@ -80,7 +84,10 @@ export default function ProfileScreen({ username }: ProfileScreenProps) {
         {/* Progress Bar */}
         <div className="space-y-2">
           <div className="flex justify-between items-center text-sm">
-            <span className="text-muted-foreground font-medium">Progress to 10K</span>
+            <span className="text-muted-foreground font-medium flex items-center gap-1">
+              <SiInstagram className="w-3 h-3" />
+              Progress to 15K
+            </span>
             <span className="font-bold text-teal">{percentage.toFixed(1)}%</span>
           </div>
           <div className="h-4 bg-secondary rounded-full overflow-hidden">
@@ -92,9 +99,9 @@ export default function ProfileScreen({ username }: ProfileScreenProps) {
           <div className="flex justify-between text-xs text-muted-foreground">
             <span>0</span>
             <span className="font-medium text-foreground">
-              {(GOAL - followers).toLocaleString()} to go
+              {isGoalReached ? '🎉 Goal reached!' : `${(GOAL - followers).toLocaleString()} to go`}
             </span>
-            <span>10K</span>
+            <span>15K</span>
           </div>
         </div>
       </div>
@@ -103,7 +110,7 @@ export default function ProfileScreen({ username }: ProfileScreenProps) {
       <div className="grid grid-cols-3 gap-3">
         {[
           {
-            label: 'Followers',
+            label: 'IG Followers',
             value: followers.toLocaleString(),
             icon: Users,
             color: 'text-teal',
@@ -138,8 +145,8 @@ export default function ProfileScreen({ username }: ProfileScreenProps) {
       {!isGoalReached && (
         <div className="bg-card border border-border rounded-2xl p-5 flex items-center justify-between gap-4">
           <div>
-            <h3 className="font-display font-bold text-base">Earn more followers!</h3>
-            <p className="text-sm text-muted-foreground">Complete tasks to grow your count.</p>
+            <h3 className="font-display font-bold text-base">Earn more Instagram followers!</h3>
+            <p className="text-sm text-muted-foreground">Complete tasks to grow your Instagram account.</p>
           </div>
           <Button
             onClick={() => navigate({ to: '/tasks' })}

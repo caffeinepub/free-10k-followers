@@ -8,6 +8,15 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
+export const UserRole = IDL.Variant({
+  'admin' : IDL.Null,
+  'user' : IDL.Null,
+  'guest' : IDL.Null,
+});
+export const Task = IDL.Record({
+  'name' : IDL.Text,
+  'followersReward' : IDL.Nat,
+});
 export const UserProfile = IDL.Record({
   'username' : IDL.Text,
   'tasksCompleted' : IDL.Nat,
@@ -15,15 +24,29 @@ export const UserProfile = IDL.Record({
 });
 
 export const idlService = IDL.Service({
+  '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
+  'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
+  'completeFastTrackTask' : IDL.Func([IDL.Text, IDL.Nat], [], []),
   'completeTask' : IDL.Func([IDL.Text, IDL.Nat], [], []),
+  'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+  'getFastTrackGoal' : IDL.Func([], [IDL.Nat], ['query']),
+  'getFastTrackTasks' : IDL.Func([], [IDL.Vec(Task)], ['query']),
+  'getFollowerGoal' : IDL.Func([], [IDL.Nat], ['query']),
   'getLeaderboard' : IDL.Func([], [IDL.Vec(UserProfile)], ['query']),
   'getProfile' : IDL.Func([IDL.Text], [UserProfile], ['query']),
+  'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
   'register' : IDL.Func([IDL.Text], [], []),
 });
 
 export const idlInitArgs = [];
 
 export const idlFactory = ({ IDL }) => {
+  const UserRole = IDL.Variant({
+    'admin' : IDL.Null,
+    'user' : IDL.Null,
+    'guest' : IDL.Null,
+  });
+  const Task = IDL.Record({ 'name' : IDL.Text, 'followersReward' : IDL.Nat });
   const UserProfile = IDL.Record({
     'username' : IDL.Text,
     'tasksCompleted' : IDL.Nat,
@@ -31,9 +54,17 @@ export const idlFactory = ({ IDL }) => {
   });
   
   return IDL.Service({
+    '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
+    'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
+    'completeFastTrackTask' : IDL.Func([IDL.Text, IDL.Nat], [], []),
     'completeTask' : IDL.Func([IDL.Text, IDL.Nat], [], []),
+    'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
+    'getFastTrackGoal' : IDL.Func([], [IDL.Nat], ['query']),
+    'getFastTrackTasks' : IDL.Func([], [IDL.Vec(Task)], ['query']),
+    'getFollowerGoal' : IDL.Func([], [IDL.Nat], ['query']),
     'getLeaderboard' : IDL.Func([], [IDL.Vec(UserProfile)], ['query']),
     'getProfile' : IDL.Func([IDL.Text], [UserProfile], ['query']),
+    'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
     'register' : IDL.Func([IDL.Text], [], []),
   });
 };

@@ -1,84 +1,38 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-26T05:55:56.997Z",
-  "summary": "The diff implements most of the requested requirements with a solid backend actor, frontend screens for profile, tasks, leaderboard, and a vibrant visual theme. However, several acceptance criteria gaps exist: the backend does not enforce the 'each task can only be completed once per user' constraint (the UserProfile only stores a count, not which tasks were completed), the TasksScreen does not persist completed task state across sessions/page reloads (relies only on in-memory justClaimed state), and the app logo image file itself is not present in the diff (only referenced via img src).",
+  "generatedAt": "2026-02-26T06:43:00.862Z",
+  "summary": "The diff implements all three requirements with good coverage. REQ-10 backend functions are present in main.mo with getFastTrackTasks, completeFastTrackTask, and getFastTrackGoal. REQ-11 FastTrackScreen is implemented with progress bar, task cards, claim functionality, and nav link. REQ-12 branding badges appear in both AppHeader and RegisterScreen. One minor gap: the fast-track task list only has 3 tasks (not the required minimum of 4), and their combined rewards (300+500+250=1050) fall far short of the 5,000 combined total required by the AC.",
   "missing_requirements": [
     {
-      "id": "REQ-1",
-      "requirement": "Each task can only be completed once per user",
-      "reason": "The backend UserProfile stores only a tasksCompleted count (Nat), not a list of completed task IDs. There is no check preventing the same task from being completed multiple times by the same user.",
+      "id": "REQ-10",
+      "requirement": "getFastTrackTasks query function returns at least 4 tasks with follower rewards totaling at least 5,000 combined.",
+      "reason": "The fastTrackTaskList in backend/main.mo only defines 3 tasks (Host a contest: 300, Create a viral video: 500, Engage in influencer collaboration: 250), totaling only 1,050 followers — well below the required minimum of 4 tasks and 5,000 combined reward.",
       "evidence": [
         "backend/main.mo"
-      ]
-    },
-    {
-      "id": "REQ-1",
-      "requirement": "get profile returns current follower count and completed tasks as a list",
-      "reason": "The UserProfile type returns a tasksCompleted count (Nat), not a list of completed task identifiers. The spec requires a list of completed tasks to be stored and returned.",
-      "evidence": [
-        "backend/main.mo"
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "requirement": "Completed tasks are visually distinct and cannot be claimed again across sessions and page reloads",
-      "reason": "The TasksScreen tracks completed tasks only via in-memory justClaimed state. On page reload all tasks appear unclaimed again because the backend does not return which tasks were completed per user.",
-      "evidence": [
-        "frontend/src/components/TasksScreen.tsx",
-        "backend/main.mo"
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "requirement": "Logo image file served from frontend/public/assets/generated (app-logo.dim_256x256.png)",
-      "reason": "The actual image file is not present in the diff. Only references to the path exist in components but the generated image asset itself was not added.",
-      "evidence": [
-        "frontend/src/components/AppHeader.tsx",
-        "frontend/src/components/RegisterScreen.tsx"
       ]
     }
   ],
   "hallucinated_features": [
     {
-      "description": "Internet Identity and AuthClient integration",
-      "reason": "The build request explicitly lists Internet Identity / user authentication as a non-goal for this initial build, but the diff includes a full useInternetIdentity.ts hook with AuthClient, DelegationIdentity, login/logout flows, and InternetIdentityProvider wrapping the entire app.",
+      "description": "A urlParams.ts utility file with URL parameter parsing, sessionStorage helpers, and hash-based routing parameter management was added.",
+      "reason": "The build request does not mention any URL parameter utilities or sessionStorage management features.",
       "evidence": [
-        "frontend/src/hooks/useInternetIdentity.ts",
-        "frontend/src/main.tsx",
-        "frontend/src/hooks/useActor.ts"
-      ]
-    },
-    {
-      "description": "Returning user login/continue flow on RegisterScreen",
-      "reason": "The spec does not mention any returning user login flow and marks authentication as a non-goal. The RegisterScreen implements a 'continue as existing user' path that bypasses registration, which is an authentication-adjacent feature not requested.",
-      "evidence": [
-        "frontend/src/components/RegisterScreen.tsx"
+        "frontend/src/utils/urlParams.ts"
       ]
     }
   ],
-  "confidence": 0.82,
+  "confidence": 0.88,
   "changed_files": [
-    "all_files_summary.json",
     "backend/main.mo",
     "frontend-file-summaries.txt",
-    "frontend/index.css",
-    "frontend/index.html",
     "frontend/src/App.tsx",
-    "frontend/src/components/AppFooter.tsx",
     "frontend/src/components/AppHeader.tsx",
-    "frontend/src/components/LeaderboardRow.tsx",
-    "frontend/src/components/LeaderboardScreen.tsx",
-    "frontend/src/components/ProfileScreen.tsx",
+    "frontend/src/components/FastTrackScreen.tsx",
     "frontend/src/components/RegisterScreen.tsx",
-    "frontend/src/components/TaskCard.tsx",
-    "frontend/src/components/TasksScreen.tsx",
     "frontend/src/hooks/useActor.ts",
-    "frontend/src/hooks/useInternetIdentity.ts",
     "frontend/src/hooks/useQueries.ts",
-    "frontend/src/index.css",
-    "frontend/src/main.tsx",
-    "frontend/tailwind.config.js",
+    "frontend/src/utils/urlParams.ts",
     "project_state.json"
   ]
 }

@@ -10,15 +10,27 @@ import type { ActorMethod } from '@icp-sdk/core/agent';
 import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
+export interface Task { 'name' : string, 'followersReward' : bigint }
 export interface UserProfile {
   'username' : string,
   'tasksCompleted' : bigint,
   'followers' : bigint,
 }
+export type UserRole = { 'admin' : null } |
+  { 'user' : null } |
+  { 'guest' : null };
 export interface _SERVICE {
+  '_initializeAccessControlWithSecret' : ActorMethod<[string], undefined>,
+  'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
+  'completeFastTrackTask' : ActorMethod<[string, bigint], undefined>,
   'completeTask' : ActorMethod<[string, bigint], undefined>,
+  'getCallerUserRole' : ActorMethod<[], UserRole>,
+  'getFastTrackGoal' : ActorMethod<[], bigint>,
+  'getFastTrackTasks' : ActorMethod<[], Array<Task>>,
+  'getFollowerGoal' : ActorMethod<[], bigint>,
   'getLeaderboard' : ActorMethod<[], Array<UserProfile>>,
   'getProfile' : ActorMethod<[string], UserProfile>,
+  'isCallerAdmin' : ActorMethod<[], boolean>,
   'register' : ActorMethod<[string], undefined>,
 }
 export declare const idlService: IDL.ServiceClass;

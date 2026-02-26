@@ -3,7 +3,8 @@ import { useRegister } from '../hooks/useQueries';
 import { useGetProfile } from '../hooks/useQueries';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Rocket, Users, Zap, Trophy } from 'lucide-react';
+import { Rocket, Trophy, Zap } from 'lucide-react';
+import { SiInstagram } from 'react-icons/si';
 
 interface RegisterScreenProps {
   onRegister: (username: string) => void;
@@ -12,7 +13,6 @@ interface RegisterScreenProps {
 export default function RegisterScreen({ onRegister }: RegisterScreenProps) {
   const [inputUsername, setInputUsername] = useState('');
   const [error, setError] = useState('');
-  const [checkingExisting, setCheckingExisting] = useState(false);
   const [existingUsername, setExistingUsername] = useState<string | null>(null);
 
   const registerMutation = useRegister();
@@ -21,7 +21,7 @@ export default function RegisterScreen({ onRegister }: RegisterScreenProps) {
   const handleRegister = async () => {
     const trimmed = inputUsername.trim();
     if (!trimmed) {
-      setError('Please enter a username');
+      setError('Please enter your Instagram username');
       return;
     }
     if (trimmed.length < 3) {
@@ -50,7 +50,7 @@ export default function RegisterScreen({ onRegister }: RegisterScreenProps) {
   const handleContinueExisting = () => {
     const trimmed = inputUsername.trim();
     if (!trimmed) {
-      setError('Please enter your username');
+      setError('Please enter your Instagram username');
       return;
     }
     onRegister(trimmed);
@@ -70,28 +70,43 @@ export default function RegisterScreen({ onRegister }: RegisterScreenProps) {
 
       <div className="w-full max-w-md animate-fade-in relative z-10">
         {/* Logo */}
-        <div className="flex flex-col items-center mb-10">
+        <div className="flex flex-col items-center mb-8">
           <div className="relative mb-4 animate-float">
             <img
-              src="/assets/generated/app-logo.dim_256x256.png"
-              alt="10K Followers"
+              src="/assets/generated/app-logo-15k.dim_256x256.png"
+              alt="Free 15K Instagram Followers"
               className="w-24 h-24 rounded-2xl animate-pulse-glow"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = '/assets/generated/app-logo.dim_256x256.png';
+              }}
             />
           </div>
           <h1 className="text-4xl font-display font-extrabold text-gradient mb-2">
-            Free 10K Followers
+            Free 15K Followers
           </h1>
-          <p className="text-muted-foreground text-center text-sm">
-            Complete tasks, earn followers, reach 10,000!
+          <p className="text-muted-foreground text-center text-sm flex items-center gap-1.5 justify-center">
+            <SiInstagram className="w-4 h-4 text-coral" />
+            Grow your Instagram to 15,000 followers!
           </p>
+        </div>
+
+        {/* 5K Fast Track promo badge */}
+        <div className="mb-6 flex items-center justify-center">
+          <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-teal/20 to-coral/20 border border-teal/40 shadow-glow-teal">
+            <Zap className="w-4 h-4 text-teal shrink-0" />
+            <span className="text-sm font-bold text-foreground">
+              New: <span className="text-gradient">5K Fast Track</span> — Get 5K Instagram Followers Fast!
+            </span>
+            <SiInstagram className="w-4 h-4 text-coral shrink-0" />
+          </div>
         </div>
 
         {/* Feature highlights */}
         <div className="grid grid-cols-3 gap-3 mb-8">
           {[
-            { icon: Zap, label: 'Earn Fast', color: 'text-teal' },
+            { icon: Zap, label: '5K Fast Track', color: 'text-teal' },
             { icon: Trophy, label: 'Leaderboard', color: 'text-coral' },
-            { icon: Users, label: '10K Goal', color: 'text-teal' },
+            { icon: SiInstagram, label: '15K Goal', color: 'text-teal' },
           ].map(({ icon: Icon, label, color }) => (
             <div key={label} className="flex flex-col items-center gap-1.5 p-3 rounded-xl bg-card border border-border">
               <Icon className={`w-5 h-5 ${color}`} />
@@ -104,13 +119,13 @@ export default function RegisterScreen({ onRegister }: RegisterScreenProps) {
         <div className="bg-card border border-border rounded-2xl p-6 shadow-lg">
           <h2 className="text-xl font-display font-bold mb-1">Get Started</h2>
           <p className="text-muted-foreground text-sm mb-5">
-            Enter a username to create your profile or continue with an existing one.
+            Enter your Instagram username to create your profile or continue with an existing one.
           </p>
 
           <div className="space-y-3">
             <div>
               <Input
-                placeholder="Enter username (e.g. rocket_star)"
+                placeholder="Enter your Instagram username"
                 value={inputUsername}
                 onChange={(e) => {
                   setInputUsername(e.target.value);
@@ -138,22 +153,28 @@ export default function RegisterScreen({ onRegister }: RegisterScreenProps) {
               ) : (
                 <span className="flex items-center gap-2">
                   <Rocket className="w-4 h-4" />
-                  Create Profile & Start
+                  Start Growing on Instagram
                 </span>
               )}
             </Button>
 
             {isAlreadyExists && (
               <Button
-                onClick={handleContinueExisting}
                 variant="outline"
-                className="w-full h-11 rounded-xl border-teal text-teal hover:bg-teal/10"
+                onClick={handleContinueExisting}
+                className="w-full h-11 rounded-xl border-border"
               >
-                Continue as @{inputUsername.trim()}
+                Continue with existing account
               </Button>
             )}
           </div>
         </div>
+
+        {/* Social proof */}
+        <p className="text-center text-xs text-muted-foreground mt-6 flex items-center justify-center gap-1">
+          <SiInstagram className="w-3.5 h-3.5" />
+          Join thousands growing their Instagram accounts
+        </p>
       </div>
     </div>
   );

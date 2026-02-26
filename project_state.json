@@ -1,11 +1,10 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
-  "summary": "A 'Free 10K Followers' app — a social-media style app that helps users gain or simulate gaining up to 10,000 followers for free.",
+  "projectStateVersion": 7,
+  "summary": "A 'Free 15K Followers' app — a social-media style app (Instagram-focused) that helps users gain or simulate gaining up to 15,000 followers for free. Now also targeting a '5K fast' growth path for Instagram followers.",
   "architectural_notes": [],
   "known_issues": [],
   "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Stylized rocket launching upward surrounded by small person/follower silhouette icons with bold '10K' text, electric teal and coral-pink gradient on a deep dark background (app-logo.dim_256x256.png)",
   "existing_features": [
     {
       "id": "feature-build-a-user-profile-screen-that-displays-the-user-s-username-current-follower-count-a-visual-progress-bar-showing-progress-toward-the-10-000-follower-goal-and-a-percentage-complete-label",
@@ -46,6 +45,38 @@
         "REQ-6"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-update-all-frontend-screens-and-ui-copy-to-reflect-the-new-15-000-follower-goal-instead-of-10-000-this-includes-the-profile-progress-bar-label-the-goal-milestone-celebration-banner-the-page-title-in-index-html-the-app-header-branding-and-any-hardcoded-10k-or-10-000-strings-visible-to-the-user",
+      "title": "Update all frontend screens and UI copy to reflect the new 15,000 follower goal instead of 10,000. This includes the profile progress bar label, the goal milestone celebration banner, the page title in index.html, the app header/branding, and any hardcoded '10K' or '10,000' strings visible to the user.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-app-branding-and-instagram-focus-across-the-ui-replace-generic-social-media-growth-references-with-instagram-specific-language-e-g-grow-your-instagram-instagram-followers-update-task-descriptions-and-screen-copy-to-be-instagram-themed-where-applicable",
+      "title": "Update the app branding and Instagram focus across the UI. Replace generic 'social media growth' references with Instagram-specific language (e.g., 'Grow your Instagram', 'Instagram Followers'). Update task descriptions and screen copy to be Instagram-themed where applicable.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-5k-fast-track-screen-in-the-frontend-that-presents-the-accelerated-task-list-fetched-from-the-backend-each-task-card-must-show-the-task-title-a-description-emphasizing-speed-growth-the-follower-reward-amount-and-a-claim-button-completed-fast-track-tasks-appear-as-disabled-checked-include-a-progress-bar-showing-progress-toward-the-5-000-follower-milestone-with-a-percentage-label-add-a-navigation-link-to-this-screen-in-the-app-header-alongside-profile-tasks-and-leaderboard",
+      "title": "Create a dedicated '5K Fast Track' screen in the frontend that presents the accelerated task list fetched from the backend. Each task card must show the task title, a description emphasizing speed/growth, the follower reward amount, and a Claim button. Completed fast-track tasks appear as disabled/checked. Include a progress bar showing progress toward the 5,000 follower milestone with a percentage label. Add a navigation link to this screen in the app header alongside Profile, Tasks, and Leaderboard.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-app-header-branding-and-home-register-screen-copy-to-surface-the-5k-fast-track-value-proposition-add-a-tagline-or-badge-such-as-now-with-5k-fast-track-near-the-logo-or-on-the-registration-screen-to-make-new-users-aware-of-the-fast-growth-path",
+      "title": "Update the app header branding and home/register screen copy to surface the '5K Fast Track' value proposition — add a tagline or badge such as 'Now with 5K Fast Track!' near the logo or on the registration screen to make new users aware of the fast-growth path.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -72,6 +103,34 @@
       "summary": "Create a backend actor that stores user profiles with a unique username, current follower count, and a list of completed tasks. Expose functions to: register a user, get a user's profile, complete a task (earning followers), and retrieve the leaderboard sorted by follower count.",
       "reqIds": [
         "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Update the app to target 15,000 followers (instead of 10,000) with Instagram as the focus platform",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Update the backend actor to change the follower goal from 10,000 to 15,000. Any logic, constants, or thresholds referencing the 10K goal must be updated to 15K.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add a '5K Instagram Followers Fast' mode or feature — a quick-growth path helping users reach 5,000 Instagram followers rapidly (e.g., accelerated tasks, fast-track milestone, or dedicated screen).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add a backend function to support a '5K Fast Track' mode: define a set of accelerated tasks with higher follower rewards (e.g., 200–500 followers each) that are distinct from the standard tasks, and expose them via a dedicated query function (e.g., getFastTrackTasks). The follower-goal milestone for this mode is 5,000 followers.",
+      "reqIds": [
+        "REQ-10"
       ],
       "status": "pending"
     }
